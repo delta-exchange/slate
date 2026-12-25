@@ -25,7 +25,7 @@ The Delta Exchange MCP server connects an AI app to Delta Exchange over the Mode
 
 Delta Exchange hosts the server. You sign in with your Delta Exchange login in the browser, so there is no API key to create, no IP address to whitelist and nothing to install.
 
-It works with Claude, Claude Code, ChatGPT, Codex, Grok, Grok Build (the new name of the Cursor editor), Grok Bot and Antigravity. Each app has a setup page at [mcp.delta.exchange/docs](https://mcp.delta.exchange/docs).
+The supported AI apps are listed at [mcp.delta.exchange/docs](https://mcp.delta.exchange/docs), with a setup page for each one.
 
 | Access | What the AI app can do |
 | --- | --- |
