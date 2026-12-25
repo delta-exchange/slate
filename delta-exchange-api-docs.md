@@ -1,6 +1,6 @@
 # Delta Exchange API Documentation
 
-**Generated:** 2026-11-26 14:44:11 UTC
+**Generated:** 2026-12-25 13:27:41 UTC
 
 This is a combined markdown file containing all Delta Exchange API documentation.
 It includes REST API, WebSocket API, authentication, error codes, and more.
@@ -505,41 +505,49 @@ New markets are added over time. Fetch the current list from `/v2/products`:
 
 # MCP Server<span class="tag-new"></span>
 
-```json
-// Claude Desktop / Claude Code / Cursor / VS Code
-{
-  "mcpServers": {
-    "delta-exchange": {
-      "command": "uvx",
-      "args": ["delta-exchange-mcp"],
-      "env": {
-        "DELTA_API_KEY": "your_api_key",
-        "DELTA_API_SECRET": "your_api_secret"
-      }
-    }
-  }
-}
+> Server URL
+
+```plaintext
+https://mcp.delta.exchange/mcp
 ```
 
-The Delta Exchange MCP server exposes this API to AI agents over the Model Context Protocol. It runs as a local stdio subprocess and turns agent tool calls into signed REST requests. An agent reads market data, checks an account and places orders without writing HTTP or signing code.
+> Add it to Claude Code, then type /mcp in Claude Code to sign in
 
-Install and run it with `uvx delta-exchange-mcp`. Its tools fall into three tiers:
+```plaintext
+claude mcp add --transport http \
+  --scope user delta-exchange \
+  https://mcp.delta.exchange/mcp
+```
 
-| Category | API key | Permissions | What an agent can do |
-| --- | --- | --- | --- |
-| Market data | Not required | — | Read the product catalog, tickers, order-book depth, recent trades and OHLC candles. Pull option chains, spot indices, settlement prices, and funding-rate, mark-price and open-interest history. |
-| Account data | Required | Read permission | Read open positions with size, entry and unrealized PnL. Read balances, the wallet ledger, active and past orders, own fills, leverage and account preferences. Export fills to CSV. |
-| Trading | Required | Trading permission + `DELTA_MCP_MODE=trade` | Place, edit and cancel single orders, batches of up to 50 on one contract, and take-profit/stop-loss brackets. Set leverage, adjust isolated margin, close all positions. |
+> Add it to Codex, which opens the browser to sign in
 
-Every tool is a read-only `GET` by default. The trading tools register only when you set `DELTA_MCP_MODE=trade` and supply an API key with trading permissions.
+```plaintext
+codex mcp add delta-exchange \
+  --url https://mcp.delta.exchange/mcp
+```
 
-Once connected, ask the agent in plain language:
+The Delta Exchange MCP server connects an AI app to Delta Exchange over the Model Context Protocol. The app can read the markets and your account, and can trade when you allow it.
+
+Delta Exchange hosts the server. You sign in with your Delta Exchange login in the browser, so there is no API key to create, no IP address to whitelist and nothing to install.
+
+For all supported clients and more information, check [mcp.delta.exchange/docs](https://mcp.delta.exchange/docs).
+
+| Access | What the AI app can do |
+| --- | --- |
+| Read-only | Read products, tickers, order books, candles, funding rates and option chains. Read your balances, positions, orders, fills and wallet history. |
+| With **Trade with real funds** on | Also place, edit and cancel orders, close positions, and set leverage and margin. |
+
+You choose the access when you sign in. Trading places real orders, and there is no testnet. The app can never withdraw or transfer funds.
+
+Once connected, ask in plain language:
 
 - "What is my unrealized PnL on BTCUSD?"
 - "Show the BTC option chain expiring this Friday."
-- "Cancel my open orders on ETHUSD." (trade mode only)
+- "Cancel my open orders on ETHUSD." (with trading on)
 
-For setup, the full tool reference and key permissions, see [mcp.delta.exchange/docs](https://mcp.delta.exchange/docs).
+<aside class="notice">
+The local <code>delta-exchange-mcp</code> package, which runs with <code>uvx</code> and an API key, is deprecated. It will reach end of support in the coming weeks. Move to the hosted server above.
+</aside>
 
 <h1 id="ApiSection" class="section-header">Rest Api</h1>
 This section documents the latest(v2) api for trading on Delta Exchange. The REST API has endpoints for account and order management as well as public market data.
