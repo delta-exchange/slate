@@ -25,7 +25,7 @@ The Delta Exchange MCP server connects an AI app to Delta Exchange over the Mode
 
 Delta Exchange hosts the server. You sign in with your Delta Exchange login in the browser, so there is no API key to create, no IP address to whitelist and nothing to install.
 
-The supported AI apps are listed at [mcp.delta.exchange/docs](https://mcp.delta.exchange/docs), with a setup page for each one.
+For all supported clients and more information, check [mcp.delta.exchange/docs](https://mcp.delta.exchange/docs).
 
 | Access | What the AI app can do |
 | --- | --- |
@@ -43,5 +43,3 @@ Once connected, ask in plain language:
 <aside class="notice">
 The local <code>delta-exchange-mcp</code> package, which runs with <code>uvx</code> and an API key, is deprecated. It will reach end of support in the coming weeks. Move to the hosted server above.
 </aside>
-
-For setup, the full tool reference and security, see [mcp.delta.exchange/docs](https://mcp.delta.exchange/docs).
