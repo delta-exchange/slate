@@ -32,7 +32,7 @@ For all supported clients and more information, check [mcp.delta.exchange/docs](
 | Read-only | Read products, tickers, order books, candles, funding rates and option chains. Read your balances, positions, orders, fills and wallet history. |
 | With **Trade with real funds** on | Also place, edit and cancel orders, close positions, and set leverage and margin. |
 
-You choose the access when you sign in. Trading places real orders, and there is no testnet. The app can never withdraw or transfer funds.
+You choose the access when you sign in. Trading places real orders. Testnet and paper trading support is an upcoming feature. The app can never withdraw or transfer funds.
 
 Once connected, ask in plain language:
 
