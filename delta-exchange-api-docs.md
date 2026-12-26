@@ -1,6 +1,6 @@
 # Delta Exchange API Documentation
 
-**Generated:** 2026-12-25 13:27:41 UTC
+**Generated:** 2026-12-26 10:04:38 UTC
 
 This is a combined markdown file containing all Delta Exchange API documentation.
 It includes REST API, WebSocket API, authentication, error codes, and more.
@@ -13399,7 +13399,7 @@ Keys -
 </dl>
 
 ## MMP Trigger
-Channel provides updates when MMP is triggered. Market maker protection is available to registered market makers by default.
+Channel provides updates when MMP is triggered.
 > MMP Trigger Sample
 
 ```json
@@ -13423,6 +13423,7 @@ Channel provides updates when MMP is triggered. Market maker protection is avail
     "frozen_till": 1561634049751430     # timestamp is microseconds, will be -1 if manual reset is enabled 
 }
 ```
+
 # Changelog
 
 ## 16.10.26
