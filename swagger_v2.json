@@ -2649,7 +2649,7 @@
         ],
         "summary": "Update MMP config",
         "operationId": "updateMMP",
-        "description": "Channel provides updates when MMP is triggered. Market maker protection is available to registered market makers by default.",
+        "description": "Channel provides updates when MMP is triggered.",
         "consumes": [
           "application/json"
         ],
