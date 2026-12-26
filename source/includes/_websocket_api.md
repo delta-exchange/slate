@@ -1650,7 +1650,7 @@ Keys -
 </dl>
 
 ## MMP Trigger
-Channel provides updates when MMP is triggered. Market maker protection is available to registered market makers by default.
+Channel provides updates when MMP is triggered.
 > MMP Trigger Sample
 
 ```json

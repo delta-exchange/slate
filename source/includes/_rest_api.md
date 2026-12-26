@@ -4413,7 +4413,7 @@ p JSON.parse(result)
 
 `PUT /users/update_mmp`
 
-Channel provides updates when MMP is triggered. Market maker protection is available to registered market makers by default. Others can reach out to support for getting access to MMP. More info [here](https://guides.delta.exchange/delta-exchange-india-user-guide).
+Channel provides updates when MMP is triggered. Others can reach out to support for getting access to MMP. More info [here](https://guides.delta.exchange/delta-exchange-india-user-guide).
 
 > Body parameter
 
