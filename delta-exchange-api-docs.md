@@ -1,6 +1,6 @@
 # Delta Exchange API Documentation
 
-**Generated:** 2026-12-26 10:04:38 UTC
+**Generated:** 2026-12-26 10:16:27 UTC
 
 This is a combined markdown file containing all Delta Exchange API documentation.
 It includes REST API, WebSocket API, authentication, error codes, and more.
@@ -6053,7 +6053,7 @@ p JSON.parse(result)
 
 `PUT /users/update_mmp`
 
-Channel provides updates when MMP is triggered. Market maker protection is available to registered market makers by default.
+Channel provides updates when MMP is triggered.
 
 > Body parameter
 
