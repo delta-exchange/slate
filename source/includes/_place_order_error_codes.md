@@ -56,9 +56,6 @@ position_under_liquidation | Order couldn't be placed as the position is current
 position_bracket_exist_or_invalid_data | Bracket order couldn't be placed as a position already exists on this product, or the bracket data is invalid.
 no_open_position | No open position exists for the requested action.
 stale_order | Order was rejected as it is considered stale.
-limit_order_not_allowed_for_binary_options | Limit orders are not supported for binary options products.
-stop_orders_not_allowed_for_binary_options | Stop orders are not supported for binary options products.
-not_a_binary_options_product | This action is only valid for binary options products.
 offset_by_reduce_only | Order couldn't be placed at full size due to insufficient margin; the reduce-only/stop-loss/take-profit flag on the order was used to offset it instead of rejecting it outright.
 unsupported | Market order couldn't be validated for price impact as orderbook data isn't available.
 no_orders | Batch request was submitted with an empty order list.

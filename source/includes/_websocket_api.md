@@ -4,7 +4,7 @@ Websocket api can be used for the following use cases
 
 - Get real time feed of market data, _pricethis includes L2 orderbook and recent trades.
 - Get price feeds - Mark prices of different contracts, price feed of underlying indexes etc.
-- Get account specific notifications like fills, liquidations, [ADL](https://guides.delta.exchange/delta-exchange-india-user-guide) and PnL updates.
+- Get account specific notifications like fills, liquidations and PnL updates.
 - Get account specific updates on orders, positions and wallets.
 
 Websocket url for [Delta Exchange](https://www.delta.exchange)
@@ -137,7 +137,7 @@ If you want to unsubscribe from channel/contracts pairs, send an "unsubscribe" m
 
 ## Current method
 
-Authentication allows clients to subscribe to user account related trading notifications using private channels like positions, orders, etc. This allows users to get real-time updates related to their orders, fills, liquidations, [adl](/#trading-notitifications) and pnl updates.
+Authentication allows clients to subscribe to user account related trading notifications using private channels like positions, orders, etc. This allows users to get real-time updates related to their orders, fills, liquidations and pnl updates.
 
 ```python
 # auth message with signed request
@@ -1265,7 +1265,7 @@ This channel provides updates on wallet balances. Updates are sent for a specifi
     "timestamp": 1719397302569921,           // Unix timestamp in microseconds
     "trading_fee_credit": "0",               // Trading fee credited
     "type": "margins",                       // Margins channel
-    "unvested_amount": "0",                  // Amount locked. Relevant only for DETO
+    "unvested_amount": "0",                  // Amount locked.
     "user_id": 1                             // User id
 }
 ```
@@ -1330,7 +1330,6 @@ Please note that if you subscribe to positions channel without specifying the sy
 {
    "result":[
       {
-         "adl_level":"4.3335",
          "auto_topup":false,
          "bankruptcy_price":"261.82",
          "commission":"17.6571408",
@@ -1464,7 +1463,6 @@ Channel provides updates for fills. Need to pass list of product symbols while s
 
 All updates will have incremental seq_id. seq_id is separate for each symbol.
 
-Auto Deleverage Liquidations of a position can be tracked by reason: "adl" in the user_trades channel.
 You need to send the list of symbols for which you would like to subscribe to user trades channel. You can also subscribe to user trades
 updates for category of products by sending [category-names](/#schemaproductcategories). For example: to receive updates for put options and futures, refer this: `{"symbols": ["put_options", "futures"]}`.
 If you would like to subscribe for all the listed contracts, pass: `{ "symbols": ["all"] }`.
@@ -1491,7 +1489,7 @@ Please note that if you subscribe to user trades channel without specifying the 
 {
     "symbol": "BNBBTC_30Nov",
     "fill_id": "1234-abcd-qwer-3456",
-    "reason": "normal",                      // "normal" or "adl"
+    "reason": "normal",                      // reason: "normal"
     "product_id": 7,
     "type": "user_trades",
     "user_id": 1998,
@@ -1512,7 +1510,6 @@ Channel provides updates for fills. Need to pass list of product symbols while s
 
 All updates will have incremental sequence_id. sequence_id is separate for each symbol, useful for identifying if any v2/user_trades messages were missed/dropped. The sequence_id will reset to 1 after our systems restart. (usually after maintainaince/market disruption).
 
-Auto Deleverage Liquidations of a position can be tracked by reason: "adl".
 Liquidation of a position can be tracked by reason: "liquidation".  
 You need to send the list of symbols for which you would like to subscribe to v2/user_trades channel. You can also subscribe to v2/user_trades updates for category of products by sending [category-names](/#schemaproductcategories). For example: to receive updates for put options and futures, refer this: `{"symbols": ["put_options", "futures"]}`.  
 If you would like to subscribe for all the listed contracts, pass: `{ "symbols": ["all"] }`.  
@@ -1540,7 +1537,7 @@ Please note that if you subscribe to v2/user_trades channel without specifying t
     "type": "v2/user_trades",
     "sy": "BTCUSD",              // symbol
     "f": "1234-abcd-qwer-3456",  // fill_id
-    "R": "normal",               // reason: "normal", "adl", "liquidation"
+    "R": "normal",               // reason: "normal", "liquidation"
     "u": 1998,                   // user_id
     "o": 3283999,                // order_id
     "S": "buy",                  // side: "buy" or "sell"
