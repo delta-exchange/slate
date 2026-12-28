@@ -1658,8 +1658,6 @@ The local <code>delta-exchange-mcp</code> package, which runs with <code>uvx</co
 
 <p>This section documents the latest(v2) api for trading on Delta Exchange. The REST API has endpoints for account and order management as well as public market data.</p>
 
-<p>If you are looking for the old api documentation, here is the link to <a href="https://github.com/delta-exchange/slate/blob/master/source/includes/_rest_api_v1.md">v1 api</a> docs (now deprecated). </p>
-
 <p>REST API Endpoint URL for <a href="https://www.delta.exchange">Delta Exchange</a></p>
 
 <ul>
@@ -6604,7 +6602,6 @@ curl -X GET https://api.india.delta.exchange/v2/positions/margined <span class="
       </span><span class="s2">"margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"liquidation_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"bankruptcy_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-      </span><span class="s2">"adl_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
       </span><span class="s2">"product_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
       </span><span class="s2">"product_symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"product"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -7129,7 +7126,6 @@ curl -X PUT https://api.india.delta.exchange/v2/positions/auto_topup <span class
     </span><span class="s2">"margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"liquidation_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"bankruptcy_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"adl_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="s2">"product_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="s2">"product_symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"product"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -7539,7 +7535,6 @@ curl -X POST https://api.india.delta.exchange/v2/positions/change_margin <span c
     </span><span class="s2">"margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"liquidation_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"bankruptcy_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"adl_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="s2">"product_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="s2">"product_symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"product"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -8545,11 +8540,7 @@ curl -X GET https://api.india.delta.exchange/v2/fills <span class="se">\</span>
       </span><span class="s2">"settling_asset_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
       </span><span class="s2">"settling_asset_symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"meta_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-        </span><span class="s2">"commission_deto"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-        </span><span class="s2">"commission_deto_in_settling_asset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
         </span><span class="s2">"effective_commission_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-        </span><span class="s2">"liquidation_fee_deto"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-        </span><span class="s2">"liquidation_fee_deto_in_settling_asset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
         </span><span class="s2">"order_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
         </span><span class="s2">"order_size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
         </span><span class="s2">"order_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
@@ -8565,10 +8556,6 @@ curl -X GET https://api.india.delta.exchange/v2/fills <span class="se">\</span>
         </span><span class="s2">"rack_commision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
         </span><span class="s2">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
         </span><span class="s2">"spot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-        </span><span class="s2">"cut"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="s2">"equity"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-          </span><span class="s2">"api_trader"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
-        </span><span class="p">},</span><span class="w">
         </span><span class="s2">"trading_fee_credits_used"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
         </span><span class="s2">"original_referrer_commission"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
         </span><span class="s2">"new_position"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -8657,11 +8644,6 @@ curl -X GET https://api.india.delta.exchange/v2/fills <span class="se">\</span>
 <td>fill_type</td>
 <td>normal</td>
 <td>Regular fill from matching against the orderbook</td>
-</tr>
-<tr>
-<td>fill_type</td>
-<td>adl</td>
-<td>Fill from auto-deleveraging to balance counterparty exposure</td>
 </tr>
 <tr>
 <td>fill_type</td>
@@ -9153,7 +9135,6 @@ curl -X GET https://api.india.delta.exchange/v2/wallet/balances <span class="se"
       </span><span class="s2">"portfolio_margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"position_margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"trading_fee_credit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-      </span><span class="s2">"unvested_amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
     </span><span class="p">}</span><span class="w">
   </span><span class="p">],</span><span class="w">
@@ -10109,12 +10090,8 @@ curl -X PUT https://api.india.delta.exchange/v2/users/update_mmp <span class="se
     </span><span class="s2">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">57354187</span><span class="p">,</span><span class="w">
     </span><span class="s2">"default_auto_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"mmp_config"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"deto_for_commission"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"vip_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"vip_discount_factor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"volume_30d"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1060.675333"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"email_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-      </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"margin_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="s2">"marketing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -10123,7 +10100,6 @@ curl -X PUT https://api.india.delta.exchange/v2/users/update_mmp <span class="se
       </span><span class="s2">"stop_order_trigger"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="s2">"notification_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-      </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"margin_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="s2">"marketing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -10358,12 +10334,8 @@ curl -X GET https://api.india.delta.exchange/v2/users/trading_preferences <span 
     </span><span class="s2">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">57354187</span><span class="p">,</span><span class="w">
     </span><span class="s2">"default_auto_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"mmp_config"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"deto_for_commission"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"vip_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"vip_discount_factor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"volume_30d"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1060.675333"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"email_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-      </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"margin_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="s2">"marketing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -10372,7 +10344,6 @@ curl -X GET https://api.india.delta.exchange/v2/users/trading_preferences <span 
       </span><span class="s2">"stop_order_trigger"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="s2">"notification_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-      </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"margin_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="s2">"marketing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -10476,7 +10447,6 @@ curl -X PUT https://api.india.delta.exchange/v2/users/trading_preferences <span 
   </span><span class="s2">"showMarketOrdersForOptionsInBracket"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
   </span><span class="s2">"interest_credit"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
   </span><span class="s2">"email_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-    </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"order_fill"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"stop_order_trigger"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -10484,7 +10454,6 @@ curl -X PUT https://api.india.delta.exchange/v2/users/trading_preferences <span 
     </span><span class="s2">"marketing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
   </span><span class="p">},</span><span class="w">
   </span><span class="s2">"notification_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-    </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"order_fill"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"stop_order_trigger"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -10526,12 +10495,8 @@ curl -X PUT https://api.india.delta.exchange/v2/users/trading_preferences <span 
     </span><span class="s2">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">57354187</span><span class="p">,</span><span class="w">
     </span><span class="s2">"default_auto_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"mmp_config"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"deto_for_commission"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"vip_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"vip_discount_factor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"volume_30d"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1060.675333"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"email_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-      </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"margin_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="s2">"marketing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -10540,7 +10505,6 @@ curl -X PUT https://api.india.delta.exchange/v2/users/trading_preferences <span 
       </span><span class="s2">"stop_order_trigger"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="s2">"notification_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-      </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
       </span><span class="s2">"margin_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="s2">"marketing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -15605,7 +15569,6 @@ This operation does not require authentication.
   </span><span class="s2">"margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"liquidation_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"bankruptcy_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"adl_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
   </span><span class="s2">"product_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
   </span><span class="s2">"product_symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"product"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -15844,13 +15807,6 @@ This operation does not require authentication.
 <td>Null until the engine has priced the position.</td>
 </tr>
 <tr>
-<td>adl_level</td>
-<td>integer</td>
-<td>false</td>
-<td>none</td>
-<td>ADL ranking of the position. Null until the ranking has been computed.</td>
-</tr>
-<tr>
 <td>product_id</td>
 <td>integer</td>
 <td>false</td>
@@ -15969,7 +15925,6 @@ This operation does not require authentication.
     </span><span class="s2">"margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"liquidation_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"bankruptcy_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"adl_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="s2">"product_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="s2">"product_symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"product"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -16216,11 +16171,7 @@ This operation does not require authentication.
   </span><span class="s2">"settling_asset_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
   </span><span class="s2">"settling_asset_symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"meta_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-    </span><span class="s2">"commission_deto"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"commission_deto_in_settling_asset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"effective_commission_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"liquidation_fee_deto"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"liquidation_fee_deto_in_settling_asset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"order_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"order_size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"order_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
@@ -16236,10 +16187,6 @@ This operation does not require authentication.
     </span><span class="s2">"rack_commision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"spot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"cut"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-      </span><span class="s2">"equity"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-      </span><span class="s2">"api_trader"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
-    </span><span class="p">},</span><span class="w">
     </span><span class="s2">"trading_fee_credits_used"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"original_referrer_commission"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"new_position"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -16278,7 +16225,7 @@ This operation does not require authentication.
 <td>string</td>
 <td>false</td>
 <td>none</td>
-<td>UUID string uniquely identifying the fill. Confirmed as a UUID for every fill_type: normal, liquidation, settlement, adl and otc.</td>
+<td>UUID string uniquely identifying the fill. Confirmed as a UUID for every fill_type: normal, liquidation, settlement and otc.</td>
 </tr>
 <tr>
 <td>size</td>
@@ -16530,7 +16477,7 @@ This operation does not require authentication.
 <td><a href="#schemafillmetadata">FillMetaData</a></td>
 <td>false</td>
 <td>none</td>
-<td>Meta data inside fill. Which fields are present varies by fill_type, confirmed across all 5 values. normal and liquidation carry the full field set below, including ip/mark/spot/source and a fuller new_position. settlement only carries order_price/order_size/order_type/order_unfilled_size, the commission-related fields, and a minimal new_position (size, commission, sometimes margin) - no ip/mark/spot/source or liquidation-fee fields. adl carries the same fields as liquidation but source and ip are null, order_type is adl_order, new_position can be minimal (sometimes only size/realized_pnl/realized_cashflow), and it may carry a cut object. otc is the sparsest: only order_price/order_size/order_type, commission_deto(_in_settling_asset), effective_commission_rate, original_referrer_commission, trading_fee_credits_used, and sometimes cut - no new_position, no ip/mark/spot/source, no liquidation-fee fields.</td>
+<td>Meta data inside fill. Which fields are present varies by fill_type. normal and liquidation carry the full field set below, including ip/mark/spot/source and a fuller new_position. settlement only carries order_price/order_size/order_type/order_unfilled_size, the commission-related fields, and a minimal new_position (size, commission, sometimes margin) - no ip/mark/spot/source or liquidation-fee fields. otc is the sparsest: only order_price/order_size/order_type, effective_commission_rate, original_referrer_commission, and trading_fee_credits_used - no new_position, no ip/mark/spot/source, no liquidation-fee fields.</td>
 </tr>
 </tbody></table>
 
@@ -16577,11 +16524,6 @@ This operation does not require authentication.
 <td>fill_type</td>
 <td>normal</td>
 <td>Regular fill from matching against the orderbook</td>
-</tr>
-<tr>
-<td>fill_type</td>
-<td>adl</td>
-<td>Fill from auto-deleveraging to balance counterparty exposure</td>
 </tr>
 <tr>
 <td>fill_type</td>
@@ -16668,11 +16610,7 @@ This operation does not require authentication.
     </span><span class="s2">"settling_asset_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="s2">"settling_asset_symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"meta_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-      </span><span class="s2">"commission_deto"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-      </span><span class="s2">"commission_deto_in_settling_asset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"effective_commission_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-      </span><span class="s2">"liquidation_fee_deto"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-      </span><span class="s2">"liquidation_fee_deto_in_settling_asset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"order_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"order_size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"order_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
@@ -16688,10 +16626,6 @@ This operation does not require authentication.
       </span><span class="s2">"rack_commision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"spot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-      </span><span class="s2">"cut"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-        </span><span class="s2">"equity"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-        </span><span class="s2">"api_trader"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
-      </span><span class="p">},</span><span class="w">
       </span><span class="s2">"trading_fee_credits_used"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"original_referrer_commission"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"new_position"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -16734,11 +16668,7 @@ This operation does not require authentication.
 
 <p><a id="schemafillmetadata"></a></p>
 <pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-  </span><span class="s2">"commission_deto"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"commission_deto_in_settling_asset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"effective_commission_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"liquidation_fee_deto"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"liquidation_fee_deto_in_settling_asset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"order_price"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"order_size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"order_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
@@ -16754,10 +16684,6 @@ This operation does not require authentication.
   </span><span class="s2">"rack_commision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"spot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"cut"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-    </span><span class="s2">"equity"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"api_trader"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
-  </span><span class="p">},</span><span class="w">
   </span><span class="s2">"trading_fee_credits_used"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"original_referrer_commission"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"new_position"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -16777,7 +16703,7 @@ This operation does not require authentication.
 
 </span></code></pre>
 
-<p><em>Meta data inside fill. Which fields are present varies by fill_type, confirmed across all 5 values. normal and liquidation carry the full field set below, including ip/mark/spot/source and a fuller new_position. settlement only carries order_price/order_size/order_type/order_unfilled_size, the commission-related fields, and a minimal new_position (size, commission, sometimes margin) - no ip/mark/spot/source or liquidation-fee fields. adl carries the same fields as liquidation but source and ip are null, order_type is adl_order, new_position can be minimal (sometimes only size/realized_pnl/realized_cashflow), and it may carry a cut object. otc is the sparsest: only order_price/order_size/order_type, commission_deto(_in_settling_asset), effective_commission_rate, original_referrer_commission, trading_fee_credits_used, and sometimes cut - no new_position, no ip/mark/spot/source, no liquidation-fee fields.</em></p>
+<p><em>Meta data inside fill. Which fields are present varies by fill_type. normal and liquidation carry the full field set below, including ip/mark/spot/source and a fuller new_position. settlement only carries order_price/order_size/order_type/order_unfilled_size, the commission-related fields, and a minimal new_position (size, commission, sometimes margin) - no ip/mark/spot/source or liquidation-fee fields. otc is the sparsest: only order_price/order_size/order_type, effective_commission_rate, original_referrer_commission, and trading_fee_credits_used - no new_position, no ip/mark/spot/source, no liquidation-fee fields.</em></p>
 
 <h3 id='properties-30'>Properties</h3>
 
@@ -16791,35 +16717,7 @@ This operation does not require authentication.
 </tr>
 </thead><tbody>
 <tr>
-<td>commission_deto</td>
-<td>string</td>
-<td>false</td>
-<td>none</td>
-<td>none</td>
-</tr>
-<tr>
-<td>commission_deto_in_settling_asset</td>
-<td>string</td>
-<td>false</td>
-<td>none</td>
-<td>none</td>
-</tr>
-<tr>
 <td>effective_commission_rate</td>
-<td>string</td>
-<td>false</td>
-<td>none</td>
-<td>none</td>
-</tr>
-<tr>
-<td>liquidation_fee_deto</td>
-<td>string</td>
-<td>false</td>
-<td>none</td>
-<td>none</td>
-</tr>
-<tr>
-<td>liquidation_fee_deto_in_settling_asset</td>
 <td>string</td>
 <td>false</td>
 <td>none</td>
@@ -16921,7 +16819,7 @@ This operation does not require authentication.
 <td>string</td>
 <td>false</td>
 <td>none</td>
-<td>Client/platform the order was placed from, e.g. desktop. System-generated fills (e.g. liquidation) show system. Null for adl fills.</td>
+<td>Client/platform the order was placed from, e.g. desktop. System-generated fills (e.g. liquidation) show system.</td>
 </tr>
 <tr>
 <td>spot</td>
@@ -16929,27 +16827,6 @@ This operation does not require authentication.
 <td>false</td>
 <td>none</td>
 <td>Spot index price at the time of the fill.</td>
-</tr>
-<tr>
-<td>cut</td>
-<td>object</td>
-<td>false</td>
-<td>none</td>
-<td>Auto-deleveraging queue ranking info. Seen on the maker side of adl fills and on otc fills.</td>
-</tr>
-<tr>
-<td>» equity</td>
-<td>number</td>
-<td>false</td>
-<td>none</td>
-<td>none</td>
-</tr>
-<tr>
-<td>» api_trader</td>
-<td>number</td>
-<td>false</td>
-<td>none</td>
-<td>none</td>
 </tr>
 <tr>
 <td>trading_fee_credits_used</td>
@@ -17322,7 +17199,6 @@ This operation does not require authentication.
   </span><span class="s2">"portfolio_margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"position_margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"trading_fee_credit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"unvested_amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
 </span><span class="p">}</span><span class="w">
 
@@ -17482,13 +17358,6 @@ This operation does not require authentication.
 <td>Credit of trading fee</td>
 </tr>
 <tr>
-<td>unvested_amount</td>
-<td>string</td>
-<td>false</td>
-<td>none</td>
-<td>Amount currently unvested</td>
-</tr>
-<tr>
 <td>user_id</td>
 <td>integer</td>
 <td>false</td>
@@ -17528,7 +17397,6 @@ This operation does not require authentication.
       </span><span class="s2">"portfolio_margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"position_margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"trading_fee_credit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-      </span><span class="s2">"unvested_amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
       </span><span class="s2">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
     </span><span class="p">}</span><span class="w">
   </span><span class="p">],</span><span class="w">
@@ -17633,7 +17501,6 @@ This operation does not require authentication.
     </span><span class="s2">"portfolio_margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"position_margin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"trading_fee_credit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"unvested_amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">]</span><span class="w">
@@ -19173,12 +19040,8 @@ This operation does not require authentication.
   </span><span class="s2">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">57354187</span><span class="p">,</span><span class="w">
   </span><span class="s2">"default_auto_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
   </span><span class="s2">"mmp_config"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"deto_for_commission"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"vip_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"vip_discount_factor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"volume_30d"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1060.675333"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"email_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-    </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"margin_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="s2">"marketing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -19187,7 +19050,6 @@ This operation does not require authentication.
     </span><span class="s2">"stop_order_trigger"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
   </span><span class="p">},</span><span class="w">
   </span><span class="s2">"notification_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-    </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"margin_topup"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="s2">"marketing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -19241,27 +19103,6 @@ This operation does not require authentication.
 <td>Config object for market maker protection (only for MMP-enabled accounts)</td>
 </tr>
 <tr>
-<td>deto_for_commission</td>
-<td>boolean</td>
-<td>false</td>
-<td>none</td>
-<td>Flag to determine whether to pay commissions in DETO</td>
-</tr>
-<tr>
-<td>vip_level</td>
-<td>integer</td>
-<td>false</td>
-<td>none</td>
-<td>VIP level for this account. Customers get better fee discounting for higher VIP levels</td>
-</tr>
-<tr>
-<td>vip_discount_factor</td>
-<td>string</td>
-<td>false</td>
-<td>none</td>
-<td>Discount factor based on the VIP level</td>
-</tr>
-<tr>
 <td>volume_30d</td>
 <td>string</td>
 <td>false</td>
@@ -19274,13 +19115,6 @@ This operation does not require authentication.
 <td>false</td>
 <td>none</td>
 <td>Email preferences for different events</td>
-</tr>
-<tr>
-<td>» adl</td>
-<td>boolean</td>
-<td>false</td>
-<td>none</td>
-<td>none</td>
 </tr>
 <tr>
 <td>» liquidation</td>
@@ -19330,13 +19164,6 @@ This operation does not require authentication.
 <td>false</td>
 <td>none</td>
 <td>Notification preferences for different events</td>
-</tr>
-<tr>
-<td>» adl</td>
-<td>boolean</td>
-<td>false</td>
-<td>none</td>
-<td>none</td>
 </tr>
 <tr>
 <td>» liquidation</td>
@@ -19419,7 +19246,6 @@ This operation does not require authentication.
   </span><span class="s2">"showMarketOrdersForOptionsInBracket"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
   </span><span class="s2">"interest_credit"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
   </span><span class="s2">"email_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-    </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"order_fill"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"stop_order_trigger"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -19427,7 +19253,6 @@ This operation does not require authentication.
     </span><span class="s2">"marketing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
   </span><span class="p">},</span><span class="w">
   </span><span class="s2">"notification_preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-    </span><span class="s2">"adl"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="s2">"liquidation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"order_fill"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="s2">"stop_order_trigger"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -19480,13 +19305,6 @@ This operation does not require authentication.
 <td>Email preferences for different events</td>
 </tr>
 <tr>
-<td>» adl</td>
-<td>boolean</td>
-<td>false</td>
-<td>none</td>
-<td>none</td>
-</tr>
-<tr>
 <td>» liquidation</td>
 <td>boolean</td>
 <td>false</td>
@@ -19527,13 +19345,6 @@ This operation does not require authentication.
 <td>false</td>
 <td>none</td>
 <td>Notification preferences for different events</td>
-</tr>
-<tr>
-<td>» adl</td>
-<td>boolean</td>
-<td>false</td>
-<td>none</td>
-<td>none</td>
 </tr>
 <tr>
 <td>» liquidation</td>
@@ -20845,18 +20656,6 @@ Replace <code>your_strategy_id</code> with the identifier of your own strategy. 
 <td>Order was rejected as it is considered stale.</td>
 </tr>
 <tr>
-<td>limit_order_not_allowed_for_binary_options</td>
-<td>Limit orders are not supported for binary options products.</td>
-</tr>
-<tr>
-<td>stop_orders_not_allowed_for_binary_options</td>
-<td>Stop orders are not supported for binary options products.</td>
-</tr>
-<tr>
-<td>not_a_binary_options_product</td>
-<td>This action is only valid for binary options products.</td>
-</tr>
-<tr>
 <td>offset_by_reduce_only</td>
 <td>Order couldn&#39;t be placed at full size due to insufficient margin; the reduce-only/stop-loss/take-profit flag on the order was used to offset it instead of rejecting it outright.</td>
 </tr>
@@ -21198,7 +20997,7 @@ Replace <code>your_strategy_id</code> with the identifier of your own strategy. 
 <ul>
 <li>Get real time feed of market data, _pricethis includes L2 orderbook and recent trades.</li>
 <li>Get price feeds - Mark prices of different contracts, price feed of underlying indexes etc.</li>
-<li>Get account specific notifications like fills, liquidations, <a href="https://guides.delta.exchange/delta-exchange-india-user-guide">ADL</a> and PnL updates.</li>
+<li>Get account specific notifications like fills, liquidations, <a href="https://guides.delta.exchange/delta-exchange-india-user-guide">margin changes</a> and PnL updates.</li>
 <li>Get account specific updates on orders, positions and wallets.</li>
 </ul>
 
@@ -21320,7 +21119,7 @@ Replace <code>your_strategy_id</code> with the identifier of your own strategy. 
     </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre><h1 id='authenticating'>Authenticating</h1><h2 id='current-method'>Current method</h2>
-<p>Authentication allows clients to subscribe to user account related trading notifications using private channels like positions, orders, etc. This allows users to get real-time updates related to their orders, fills, liquidations, <a href="/#trading-notitifications">adl</a> and pnl updates.</p>
+<p>Authentication allows clients to subscribe to user account related trading notifications using private channels like positions, orders, etc. This allows users to get real-time updates related to their orders, fills, liquidations and pnl updates.</p>
 <pre class="highlight python tab-python"><code><span class="c"># auth message with signed request</span>
 <span class="kn">import</span> <span class="nn">websocket</span>
 <span class="kn">import</span> <span class="nn">hashlib</span>
@@ -22359,7 +22158,6 @@ All timestamps are in epoch microseconds.</p>
     </span><span class="s2">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1719397302569921</span><span class="p">,</span><span class="w">           </span><span class="err">//</span><span class="w"> </span><span class="err">Unix</span><span class="w"> </span><span class="err">timestamp</span><span class="w"> </span><span class="err">in</span><span class="w"> </span><span class="err">microseconds</span><span class="w">
     </span><span class="s2">"trading_fee_credit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">               </span><span class="err">//</span><span class="w"> </span><span class="err">Trading</span><span class="w"> </span><span class="err">fee</span><span class="w"> </span><span class="err">credited</span><span class="w">
     </span><span class="s2">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"margins"</span><span class="p">,</span><span class="w">                       </span><span class="err">//</span><span class="w"> </span><span class="err">Margins</span><span class="w"> </span><span class="err">channel</span><span class="w">
-    </span><span class="s2">"unvested_amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">                  </span><span class="err">//</span><span class="w"> </span><span class="err">Amount</span><span class="w"> </span><span class="err">locked.</span><span class="w"> </span><span class="err">Relevant</span><span class="w"> </span><span class="err">only</span><span class="w"> </span><span class="err">for</span><span class="w"> </span><span class="err">DETO</span><span class="w">
     </span><span class="s2">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">                             </span><span class="err">//</span><span class="w"> </span><span class="err">User</span><span class="w"> </span><span class="err">id</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre><h2 id='positions'>Positions</h2>
@@ -22418,7 +22216,6 @@ Please note that if you subscribe to positions channel without specifying the sy
 </span><span class="p">{</span><span class="w">
    </span><span class="s2">"result"</span><span class="p">:[</span><span class="w">
       </span><span class="p">{</span><span class="w">
-         </span><span class="s2">"adl_level"</span><span class="p">:</span><span class="s2">"4.3335"</span><span class="p">,</span><span class="w">
          </span><span class="s2">"auto_topup"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="w">
          </span><span class="s2">"bankruptcy_price"</span><span class="p">:</span><span class="s2">"261.82"</span><span class="p">,</span><span class="w">
          </span><span class="s2">"commission"</span><span class="p">:</span><span class="s2">"17.6571408"</span><span class="p">,</span><span class="w">
@@ -22544,8 +22341,7 @@ Please note that if you subscribe to orders channel without specifying the symbo
 
 <p>All updates will have incremental seq_id. seq_id is separate for each symbol.</p>
 
-<p>Auto Deleverage Liquidations of a position can be tracked by reason: &quot;adl&quot; in the user_trades channel.
-You need to send the list of symbols for which you would like to subscribe to user trades channel. You can also subscribe to user trades
+<p>You need to send the list of symbols for which you would like to subscribe to user trades channel. You can also subscribe to user trades
 updates for category of products by sending <a href="/#schemaproductcategories">category-names</a>. For example: to receive updates for put options and futures, refer this: <code>{&quot;symbols&quot;: [&quot;put_options&quot;, &quot;futures&quot;]}</code>.
 If you would like to subscribe for all the listed contracts, pass: <code>{ &quot;symbols&quot;: [&quot;all&quot;] }</code>.
 Please note that if you subscribe to user trades channel without specifying the symbols list, you will not receive any data.</p>
@@ -22569,7 +22365,7 @@ Please note that if you subscribe to user trades channel without specifying the 
 </span><span class="p">{</span><span class="w">
     </span><span class="s2">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BNBBTC_30Nov"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"fill_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234-abcd-qwer-3456"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"normal"</span><span class="p">,</span><span class="w">                      </span><span class="err">//</span><span class="w"> </span><span class="s2">"normal"</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="s2">"adl"</span><span class="w">
+    </span><span class="s2">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"normal"</span><span class="p">,</span><span class="w">                      </span><span class="err">//</span><span class="w"> </span><span class="err">reason</span><span class="p">:</span><span class="w"> </span><span class="s2">"normal"</span><span class="w">
     </span><span class="s2">"product_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">
     </span><span class="s2">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user_trades"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1998</span><span class="p">,</span><span class="w">
@@ -22588,8 +22384,7 @@ Please note that if you subscribe to user trades channel without specifying the 
 
 <p>All updates will have incremental sequence_id. sequence_id is separate for each symbol, useful for identifying if any v2/user_trades messages were missed/dropped. The sequence_id will reset to 1 after our systems restart. (usually after maintainaince/market disruption).</p>
 
-<p>Auto Deleverage Liquidations of a position can be tracked by reason: &quot;adl&quot;.
-Liquidation of a position can be tracked by reason: &quot;liquidation&quot;.<br>
+<p>Liquidation of a position can be tracked by reason: &quot;liquidation&quot;.<br>
 You need to send the list of symbols for which you would like to subscribe to v2/user_trades channel. You can also subscribe to v2/user_trades updates for category of products by sending <a href="/#schemaproductcategories">category-names</a>. For example: to receive updates for put options and futures, refer this: <code>{&quot;symbols&quot;: [&quot;put_options&quot;, &quot;futures&quot;]}</code>.<br>
 If you would like to subscribe for all the listed contracts, pass: <code>{ &quot;symbols&quot;: [&quot;all&quot;] }</code>.<br>
 Please note that if you subscribe to v2/user_trades channel without specifying the symbols list, you will not receive any data.</p>
@@ -22614,7 +22409,7 @@ Please note that if you subscribe to v2/user_trades channel without specifying t
     </span><span class="s2">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v2/user_trades"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"sy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BTCUSD"</span><span class="p">,</span><span class="w">              </span><span class="err">//</span><span class="w"> </span><span class="err">symbol</span><span class="w">
     </span><span class="s2">"f"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234-abcd-qwer-3456"</span><span class="p">,</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">fill_id</span><span class="w">
-    </span><span class="s2">"R"</span><span class="p">:</span><span class="w"> </span><span class="s2">"normal"</span><span class="p">,</span><span class="w">               </span><span class="err">//</span><span class="w"> </span><span class="err">reason</span><span class="p">:</span><span class="w"> </span><span class="s2">"normal"</span><span class="p">,</span><span class="w"> </span><span class="s2">"adl"</span><span class="p">,</span><span class="w"> </span><span class="s2">"liquidation"</span><span class="w">
+    </span><span class="s2">"R"</span><span class="p">:</span><span class="w"> </span><span class="s2">"normal"</span><span class="p">,</span><span class="w">               </span><span class="err">//</span><span class="w"> </span><span class="err">reason</span><span class="p">:</span><span class="w"> </span><span class="s2">"normal"</span><span class="p">,</span><span class="w"> </span><span class="s2">"liquidation"</span><span class="w">
     </span><span class="s2">"u"</span><span class="p">:</span><span class="w"> </span><span class="mi">1998</span><span class="p">,</span><span class="w">                   </span><span class="err">//</span><span class="w"> </span><span class="err">user_id</span><span class="w">
     </span><span class="s2">"o"</span><span class="p">:</span><span class="w"> </span><span class="mi">3283999</span><span class="p">,</span><span class="w">                </span><span class="err">//</span><span class="w"> </span><span class="err">order_id</span><span class="w">
     </span><span class="s2">"S"</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="p">,</span><span class="w">                  </span><span class="err">//</span><span class="w"> </span><span class="err">side</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="s2">"sell"</span><span class="w">

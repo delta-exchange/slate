@@ -1,6 +1,6 @@
 # Delta Exchange API Documentation
 
-**Generated:** 2026-12-26 10:16:27 UTC
+**Generated:** 2026-12-28 12:19:44 UTC
 
 This is a combined markdown file containing all Delta Exchange API documentation.
 It includes REST API, WebSocket API, authentication, error codes, and more.
@@ -551,8 +551,6 @@ The local <code>delta-exchange-mcp</code> package, which runs with <code>uvx</co
 
 <h1 id="ApiSection" class="section-header">Rest Api</h1>
 This section documents the latest(v2) api for trading on Delta Exchange. The REST API has endpoints for account and order management as well as public market data.
-
-If you are looking for the old api documentation, here is the link to [v1 api](https://github.com/delta-exchange/slate/blob/master/source/includes/_rest_api_v1.md) docs (now deprecated). 
 
 REST API Endpoint URL for [Delta Exchange](https://www.delta.exchange)
 
@@ -3716,7 +3714,6 @@ Change in position may take upto 10secs to reflect. Use 'GET /position' for real
       "margin": "string",
       "liquidation_price": "string",
       "bankruptcy_price": "string",
-      "adl_level": 0,
       "product_id": 0,
       "product_symbol": "string",
       "product": {
@@ -4112,7 +4109,6 @@ Changes position auto topup flag. Positions automatically inherits auto topup fl
     "margin": "string",
     "liquidation_price": "string",
     "bankruptcy_price": "string",
-    "adl_level": 0,
     "product_id": 0,
     "product_symbol": "string",
     "product": {
@@ -4416,7 +4412,6 @@ p JSON.parse(result)
     "margin": "string",
     "liquidation_price": "string",
     "bankruptcy_price": "string",
-    "adl_level": 0,
     "product_id": 0,
     "product_symbol": "string",
     "product": {
@@ -5037,11 +5032,7 @@ p JSON.parse(result)
       "settling_asset_id": 0,
       "settling_asset_symbol": "string",
       "meta_data": {
-        "commission_deto": "string",
-        "commission_deto_in_settling_asset": "string",
         "effective_commission_rate": "string",
-        "liquidation_fee_deto": "string",
-        "liquidation_fee_deto_in_settling_asset": "string",
         "order_price": "string",
         "order_size": "string",
         "order_type": "string",
@@ -5057,10 +5048,6 @@ p JSON.parse(result)
         "rack_commision": "string",
         "source": "string",
         "spot": "string",
-        "cut": {
-          "equity": 0,
-          "api_trader": 0
-        },
         "trading_fee_credits_used": "string",
         "original_referrer_commission": "string",
         "new_position": {
@@ -5105,7 +5092,6 @@ p JSON.parse(result)
 |notional_type|vanilla||
 |notional_type|inverse||
 |fill_type|normal|Regular fill from matching against the orderbook|
-|fill_type|adl|Fill from auto-deleveraging to balance counterparty exposure|
 |fill_type|liquidation|Fill resulting from forced liquidation of a position|
 |fill_type|settlement|Fill generated at contract settlement or expiry|
 |fill_type|otc|Off-exchange (over-the-counter) fill|
@@ -5468,7 +5454,6 @@ p JSON.parse(result)
       "portfolio_margin": "string",
       "position_margin": "string",
       "trading_fee_credit": "string",
-      "unvested_amount": "string",
       "user_id": 0
     }
   ],
@@ -6086,12 +6071,8 @@ Channel provides updates when MMP is triggered.
     "user_id": 57354187,
     "default_auto_topup": true,
     "mmp_config": null,
-    "deto_for_commission": false,
-    "vip_level": 0,
-    "vip_discount_factor": "0.00",
     "volume_30d": "1060.675333",
     "email_preferences": {
-      "adl": true,
       "liquidation": true,
       "margin_topup": false,
       "marketing": true,
@@ -6100,7 +6081,6 @@ Channel provides updates when MMP is triggered.
       "stop_order_trigger": true
     },
     "notification_preferences": {
-      "adl": true,
       "liquidation": true,
       "margin_topup": false,
       "marketing": true,
@@ -6294,12 +6274,8 @@ p JSON.parse(result)
     "user_id": 57354187,
     "default_auto_topup": true,
     "mmp_config": null,
-    "deto_for_commission": false,
-    "vip_level": 0,
-    "vip_discount_factor": "0.00",
     "volume_30d": "1060.675333",
     "email_preferences": {
-      "adl": true,
       "liquidation": true,
       "margin_topup": false,
       "marketing": true,
@@ -6308,7 +6284,6 @@ p JSON.parse(result)
       "stop_order_trigger": true
     },
     "notification_preferences": {
-      "adl": true,
       "liquidation": true,
       "margin_topup": false,
       "marketing": true,
@@ -6404,7 +6379,6 @@ p JSON.parse(result)
   "showMarketOrdersForOptionsInBracket": true,
   "interest_credit": false,
   "email_preferences": {
-    "adl": true,
     "liquidation": true,
     "order_fill": true,
     "stop_order_trigger": true,
@@ -6412,7 +6386,6 @@ p JSON.parse(result)
     "marketing": true
   },
   "notification_preferences": {
-    "adl": false,
     "liquidation": true,
     "order_fill": true,
     "stop_order_trigger": true,
@@ -6439,12 +6412,8 @@ p JSON.parse(result)
     "user_id": 57354187,
     "default_auto_topup": true,
     "mmp_config": null,
-    "deto_for_commission": false,
-    "vip_level": 0,
-    "vip_discount_factor": "0.00",
     "volume_30d": "1060.675333",
     "email_preferences": {
-      "adl": true,
       "liquidation": true,
       "margin_topup": false,
       "marketing": true,
@@ -6453,7 +6422,6 @@ p JSON.parse(result)
       "stop_order_trigger": true
     },
     "notification_preferences": {
-      "adl": true,
       "liquidation": true,
       "margin_topup": false,
       "marketing": true,
@@ -9033,7 +9001,6 @@ This operation does not require authentication.
   "margin": "string",
   "liquidation_price": "string",
   "bankruptcy_price": "string",
-  "adl_level": 0,
   "product_id": 0,
   "product_symbol": "string",
   "product": {
@@ -9228,7 +9195,6 @@ This operation does not require authentication.
 |margin|string|false|none|none|
 |liquidation_price|string|false|none|Null until the engine has priced the position.|
 |bankruptcy_price|string|false|none|Null until the engine has priced the position.|
-|adl_level|integer|false|none|ADL ranking of the position. Null until the ranking has been computed.|
 |product_id|integer|false|none|none|
 |product_symbol|string|false|none|none|
 |product|[Product](#schemaproduct)|false|none|none|
@@ -9258,7 +9224,6 @@ This operation does not require authentication.
     "margin": "string",
     "liquidation_price": "string",
     "bankruptcy_price": "string",
-    "adl_level": 0,
     "product_id": 0,
     "product_symbol": "string",
     "product": {
@@ -9496,11 +9461,7 @@ This operation does not require authentication.
   "settling_asset_id": 0,
   "settling_asset_symbol": "string",
   "meta_data": {
-    "commission_deto": "string",
-    "commission_deto_in_settling_asset": "string",
     "effective_commission_rate": "string",
-    "liquidation_fee_deto": "string",
-    "liquidation_fee_deto_in_settling_asset": "string",
     "order_price": "string",
     "order_size": "string",
     "order_type": "string",
@@ -9516,10 +9477,6 @@ This operation does not require authentication.
     "rack_commision": "string",
     "source": "string",
     "spot": "string",
-    "cut": {
-      "equity": 0,
-      "api_trader": 0
-    },
     "trading_fee_credits_used": "string",
     "original_referrer_commission": "string",
     "new_position": {
@@ -9546,7 +9503,7 @@ This operation does not require authentication.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|string|false|none|UUID string uniquely identifying the fill. Confirmed as a UUID for every fill_type: normal, liquidation, settlement, adl and otc.|
+|id|string|false|none|UUID string uniquely identifying the fill. Confirmed as a UUID for every fill_type: normal, liquidation, settlement and otc.|
 |size|string|false|none|Fill size, sent as string.|
 |notional|string|false|none|Notional value of the fill (price * size * contract value), sent as string.|
 |product|object|false|none|Truncated details of the traded product. Not the full Product object - only the fields observed below.|
@@ -9582,7 +9539,7 @@ This operation does not require authentication.
 |order_id|string|false|none|Will be order_id(Integer) in most cases. Will be UUID string of order when fill_type is settlement|
 |settling_asset_id|integer|false|none|none|
 |settling_asset_symbol|string|false|none|none|
-|meta_data|[FillMetaData](#schemafillmetadata)|false|none|Meta data inside fill. Which fields are present varies by fill_type, confirmed across all 5 values. normal and liquidation carry the full field set below, including ip/mark/spot/source and a fuller new_position. settlement only carries order_price/order_size/order_type/order_unfilled_size, the commission-related fields, and a minimal new_position (size, commission, sometimes margin) - no ip/mark/spot/source or liquidation-fee fields. adl carries the same fields as liquidation but source and ip are null, order_type is adl_order, new_position can be minimal (sometimes only size/realized_pnl/realized_cashflow), and it may carry a cut object. otc is the sparsest: only order_price/order_size/order_type, commission_deto(_in_settling_asset), effective_commission_rate, original_referrer_commission, trading_fee_credits_used, and sometimes cut - no new_position, no ip/mark/spot/source, no liquidation-fee fields.|
+|meta_data|[FillMetaData](#schemafillmetadata)|false|none|Meta data inside fill. Which fields are present varies by fill_type. normal and liquidation carry the full field set below, including ip/mark/spot/source and a fuller new_position. settlement only carries order_price/order_size/order_type/order_unfilled_size, the commission-related fields, and a minimal new_position (size, commission, sometimes margin) - no ip/mark/spot/source or liquidation-fee fields. otc is the sparsest: only order_price/order_size/order_type, effective_commission_rate, original_referrer_commission, and trading_fee_credits_used - no new_position, no ip/mark/spot/source, no liquidation-fee fields.|
 
 #### Enumerated Values
 
@@ -9595,7 +9552,6 @@ This operation does not require authentication.
 |notional_type|vanilla||
 |notional_type|inverse||
 |fill_type|normal|Regular fill from matching against the orderbook|
-|fill_type|adl|Fill from auto-deleveraging to balance counterparty exposure|
 |fill_type|liquidation|Fill resulting from forced liquidation of a position|
 |fill_type|settlement|Fill generated at contract settlement or expiry|
 |fill_type|otc|Off-exchange (over-the-counter) fill|
@@ -9653,11 +9609,7 @@ This operation does not require authentication.
     "settling_asset_id": 0,
     "settling_asset_symbol": "string",
     "meta_data": {
-      "commission_deto": "string",
-      "commission_deto_in_settling_asset": "string",
       "effective_commission_rate": "string",
-      "liquidation_fee_deto": "string",
-      "liquidation_fee_deto_in_settling_asset": "string",
       "order_price": "string",
       "order_size": "string",
       "order_type": "string",
@@ -9673,10 +9625,6 @@ This operation does not require authentication.
       "rack_commision": "string",
       "source": "string",
       "spot": "string",
-      "cut": {
-        "equity": 0,
-        "api_trader": 0
-      },
       "trading_fee_credits_used": "string",
       "original_referrer_commission": "string",
       "new_position": {
@@ -9710,11 +9658,7 @@ This operation does not require authentication.
 
 ```json
 {
-  "commission_deto": "string",
-  "commission_deto_in_settling_asset": "string",
   "effective_commission_rate": "string",
-  "liquidation_fee_deto": "string",
-  "liquidation_fee_deto_in_settling_asset": "string",
   "order_price": "string",
   "order_size": "string",
   "order_type": "string",
@@ -9730,10 +9674,6 @@ This operation does not require authentication.
   "rack_commision": "string",
   "source": "string",
   "spot": "string",
-  "cut": {
-    "equity": 0,
-    "api_trader": 0
-  },
   "trading_fee_credits_used": "string",
   "original_referrer_commission": "string",
   "new_position": {
@@ -9753,17 +9693,13 @@ This operation does not require authentication.
 
 ```
 
-*Meta data inside fill. Which fields are present varies by fill_type, confirmed across all 5 values. normal and liquidation carry the full field set below, including ip/mark/spot/source and a fuller new_position. settlement only carries order_price/order_size/order_type/order_unfilled_size, the commission-related fields, and a minimal new_position (size, commission, sometimes margin) - no ip/mark/spot/source or liquidation-fee fields. adl carries the same fields as liquidation but source and ip are null, order_type is adl_order, new_position can be minimal (sometimes only size/realized_pnl/realized_cashflow), and it may carry a cut object. otc is the sparsest: only order_price/order_size/order_type, commission_deto(_in_settling_asset), effective_commission_rate, original_referrer_commission, trading_fee_credits_used, and sometimes cut - no new_position, no ip/mark/spot/source, no liquidation-fee fields.*
+*Meta data inside fill. Which fields are present varies by fill_type. normal and liquidation carry the full field set below, including ip/mark/spot/source and a fuller new_position. settlement only carries order_price/order_size/order_type/order_unfilled_size, the commission-related fields, and a minimal new_position (size, commission, sometimes margin) - no ip/mark/spot/source or liquidation-fee fields. otc is the sparsest: only order_price/order_size/order_type, effective_commission_rate, original_referrer_commission, and trading_fee_credits_used - no new_position, no ip/mark/spot/source, no liquidation-fee fields.*
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|commission_deto|string|false|none|none|
-|commission_deto_in_settling_asset|string|false|none|none|
 |effective_commission_rate|string|false|none|none|
-|liquidation_fee_deto|string|false|none|none|
-|liquidation_fee_deto_in_settling_asset|string|false|none|none|
 |order_price|string|false|none|none|
 |order_size|string|false|none|none|
 |order_type|string|false|none|none|
@@ -9777,11 +9713,8 @@ This operation does not require authentication.
 |liquidation_fee_in_settling_asset|string|false|none|Liquidation fee charged on this fill, in the settling asset.|
 |mark|string|false|none|Mark price at the time of the fill.|
 |rack_commision|string|false|none|Commission before any trading-credit offsets are applied.|
-|source|string|false|none|Client/platform the order was placed from, e.g. desktop. System-generated fills (e.g. liquidation) show system. Null for adl fills.|
+|source|string|false|none|Client/platform the order was placed from, e.g. desktop. System-generated fills (e.g. liquidation) show system.|
 |spot|string|false|none|Spot index price at the time of the fill.|
-|cut|object|false|none|Auto-deleveraging queue ranking info. Seen on the maker side of adl fills and on otc fills.|
-|» equity|number|false|none|none|
-|» api_trader|number|false|none|none|
 |trading_fee_credits_used|string|false|none|Trading fee credits applied toward this fill's commission. Seen on otc fills.|
 |original_referrer_commission|string|false|none|Referrer commission before any adjustments. Seen on liquidation fills.|
 |new_position|object|false|none|Snapshot of the position immediately after this fill was applied.|
@@ -9926,7 +9859,6 @@ This operation does not require authentication.
   "portfolio_margin": "string",
   "position_margin": "string",
   "trading_fee_credit": "string",
-  "unvested_amount": "string",
   "user_id": 0
 }
 
@@ -9958,7 +9890,6 @@ This operation does not require authentication.
 |portfolio_margin|string|false|none|Total margin blocked including commissions in portfolio margin mode|
 |position_margin|string|false|none|Margin blocked in open positions in isolated mode|
 |trading_fee_credit|string|false|none|Credit of trading fee|
-|unvested_amount|string|false|none|Amount currently unvested|
 |user_id|integer|false|none|User Id linked to this wallet|
 
 <h2 id="tocSwalletpayload">WalletPayload</h2>
@@ -9993,7 +9924,6 @@ This operation does not require authentication.
       "portfolio_margin": "string",
       "position_margin": "string",
       "trading_fee_credit": "string",
-      "unvested_amount": "string",
       "user_id": 0
     }
   ],
@@ -10058,7 +9988,6 @@ This operation does not require authentication.
     "portfolio_margin": "string",
     "position_margin": "string",
     "trading_fee_credit": "string",
-    "unvested_amount": "string",
     "user_id": 0
   }
 ]
@@ -10741,12 +10670,8 @@ This operation does not require authentication.
   "user_id": 57354187,
   "default_auto_topup": true,
   "mmp_config": null,
-  "deto_for_commission": false,
-  "vip_level": 0,
-  "vip_discount_factor": "0.00",
   "volume_30d": "1060.675333",
   "email_preferences": {
-    "adl": true,
     "liquidation": true,
     "margin_topup": false,
     "marketing": true,
@@ -10755,7 +10680,6 @@ This operation does not require authentication.
     "stop_order_trigger": true
   },
   "notification_preferences": {
-    "adl": true,
     "liquidation": true,
     "margin_topup": false,
     "marketing": true,
@@ -10783,12 +10707,8 @@ This operation does not require authentication.
 |user_id|integer|false|none|Unique identifier for the user|
 |default_auto_topup|boolean|false|none|Default auto top-up setting for newly acquired positions (only for isolated mode)|
 |mmp_config|object¦null|false|none|Config object for market maker protection (only for MMP-enabled accounts)|
-|deto_for_commission|boolean|false|none|Flag to determine whether to pay commissions in DETO|
-|vip_level|integer|false|none|VIP level for this account. Customers get better fee discounting for higher VIP levels|
-|vip_discount_factor|string|false|none|Discount factor based on the VIP level|
 |volume_30d|string|false|none|30-day trading volume for the user|
 |email_preferences|object|false|none|Email preferences for different events|
-|» adl|boolean|false|none|none|
 |» liquidation|boolean|false|none|none|
 |» margin_topup|boolean|false|none|none|
 |» marketing|boolean|false|none|none|
@@ -10796,7 +10716,6 @@ This operation does not require authentication.
 |» order_fill|boolean|false|none|none|
 |» stop_order_trigger|boolean|false|none|none|
 |notification_preferences|object|false|none|Notification preferences for different events|
-|» adl|boolean|false|none|none|
 |» liquidation|boolean|false|none|none|
 |» margin_topup|boolean|false|none|none|
 |» marketing|boolean|false|none|none|
@@ -10818,7 +10737,6 @@ This operation does not require authentication.
   "showMarketOrdersForOptionsInBracket": true,
   "interest_credit": false,
   "email_preferences": {
-    "adl": true,
     "liquidation": true,
     "order_fill": true,
     "stop_order_trigger": true,
@@ -10826,7 +10744,6 @@ This operation does not require authentication.
     "marketing": true
   },
   "notification_preferences": {
-    "adl": false,
     "liquidation": true,
     "order_fill": true,
     "stop_order_trigger": true,
@@ -10847,14 +10764,12 @@ This operation does not require authentication.
 |showMarketOrdersForOptionsInBracket|boolean|false|none|Flag to display market orders for options in bracket orders|
 |interest_credit|boolean|false|none|Whether the user is receiving interest credits|
 |email_preferences|object|false|none|Email preferences for different events|
-|» adl|boolean|false|none|none|
 |» liquidation|boolean|false|none|none|
 |» order_fill|boolean|false|none|none|
 |» stop_order_trigger|boolean|false|none|none|
 |» order_cancel|boolean|false|none|none|
 |» marketing|boolean|false|none|none|
 |notification_preferences|object|false|none|Notification preferences for different events|
-|» adl|boolean|false|none|none|
 |» liquidation|boolean|false|none|none|
 |» order_fill|boolean|false|none|none|
 |» stop_order_trigger|boolean|false|none|none|
@@ -11608,9 +11523,6 @@ position_under_liquidation | Order couldn't be placed as the position is current
 position_bracket_exist_or_invalid_data | Bracket order couldn't be placed as a position already exists on this product, or the bracket data is invalid.
 no_open_position | No open position exists for the requested action.
 stale_order | Order was rejected as it is considered stale.
-limit_order_not_allowed_for_binary_options | Limit orders are not supported for binary options products.
-stop_orders_not_allowed_for_binary_options | Stop orders are not supported for binary options products.
-not_a_binary_options_product | This action is only valid for binary options products.
 offset_by_reduce_only | Order couldn't be placed at full size due to insufficient margin; the reduce-only/stop-loss/take-profit flag on the order was used to offset it instead of rejecting it outright.
 unsupported | Market order couldn't be validated for price impact as orderbook data isn't available.
 no_orders | Batch request was submitted with an empty order list.
@@ -11753,7 +11665,7 @@ Websocket api can be used for the following use cases
 
 - Get real time feed of market data, _pricethis includes L2 orderbook and recent trades.
 - Get price feeds - Mark prices of different contracts, price feed of underlying indexes etc.
-- Get account specific notifications like fills, liquidations, [ADL](https://guides.delta.exchange/delta-exchange-india-user-guide) and PnL updates.
+- Get account specific notifications like fills, liquidations, [margin changes](https://guides.delta.exchange/delta-exchange-india-user-guide) and PnL updates.
 - Get account specific updates on orders, positions and wallets.
 
 Websocket url for [Delta Exchange](https://www.delta.exchange)
@@ -11886,7 +11798,7 @@ If you want to unsubscribe from channel/contracts pairs, send an "unsubscribe" m
 
 ## Current method
 
-Authentication allows clients to subscribe to user account related trading notifications using private channels like positions, orders, etc. This allows users to get real-time updates related to their orders, fills, liquidations, [adl](/#trading-notitifications) and pnl updates.
+Authentication allows clients to subscribe to user account related trading notifications using private channels like positions, orders, etc. This allows users to get real-time updates related to their orders, fills, liquidations and pnl updates.
 
 ```python
 # auth message with signed request
@@ -13014,7 +12926,6 @@ This channel provides updates on wallet balances. Updates are sent for a specifi
     "timestamp": 1719397302569921,           // Unix timestamp in microseconds
     "trading_fee_credit": "0",               // Trading fee credited
     "type": "margins",                       // Margins channel
-    "unvested_amount": "0",                  // Amount locked. Relevant only for DETO
     "user_id": 1                             // User id
 }
 ```
@@ -13079,7 +12990,6 @@ Please note that if you subscribe to positions channel without specifying the sy
 {
    "result":[
       {
-         "adl_level":"4.3335",
          "auto_topup":false,
          "bankruptcy_price":"261.82",
          "commission":"17.6571408",
@@ -13213,7 +13123,6 @@ Channel provides updates for fills. Need to pass list of product symbols while s
 
 All updates will have incremental seq_id. seq_id is separate for each symbol.
 
-Auto Deleverage Liquidations of a position can be tracked by reason: "adl" in the user_trades channel.
 You need to send the list of symbols for which you would like to subscribe to user trades channel. You can also subscribe to user trades
 updates for category of products by sending [category-names](/#schemaproductcategories). For example: to receive updates for put options and futures, refer this: `{"symbols": ["put_options", "futures"]}`.
 If you would like to subscribe for all the listed contracts, pass: `{ "symbols": ["all"] }`.
@@ -13240,7 +13149,7 @@ Please note that if you subscribe to user trades channel without specifying the 
 {
     "symbol": "BNBBTC_30Nov",
     "fill_id": "1234-abcd-qwer-3456",
-    "reason": "normal",                      // "normal" or "adl"
+    "reason": "normal",                      // reason: "normal"
     "product_id": 7,
     "type": "user_trades",
     "user_id": 1998,
@@ -13261,7 +13170,6 @@ Channel provides updates for fills. Need to pass list of product symbols while s
 
 All updates will have incremental sequence_id. sequence_id is separate for each symbol, useful for identifying if any v2/user_trades messages were missed/dropped. The sequence_id will reset to 1 after our systems restart. (usually after maintainaince/market disruption).
 
-Auto Deleverage Liquidations of a position can be tracked by reason: "adl".
 Liquidation of a position can be tracked by reason: "liquidation".  
 You need to send the list of symbols for which you would like to subscribe to v2/user_trades channel. You can also subscribe to v2/user_trades updates for category of products by sending [category-names](/#schemaproductcategories). For example: to receive updates for put options and futures, refer this: `{"symbols": ["put_options", "futures"]}`.  
 If you would like to subscribe for all the listed contracts, pass: `{ "symbols": ["all"] }`.  
@@ -13289,7 +13197,7 @@ Please note that if you subscribe to v2/user_trades channel without specifying t
     "type": "v2/user_trades",
     "sy": "BTCUSD",              // symbol
     "f": "1234-abcd-qwer-3456",  // fill_id
-    "R": "normal",               // reason: "normal", "adl", "liquidation"
+    "R": "normal",               // reason: "normal", "liquidation"
     "u": 1998,                   // user_id
     "o": 3283999,                // order_id
     "S": "buy",                  // side: "buy" or "sell"
