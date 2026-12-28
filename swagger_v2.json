@@ -5229,10 +5229,6 @@
           "type": "string",
           "description": "Credit of trading fee"
         },
-        "unvested_amount": {
-          "type": "string",
-          "description": "Amount currently unvested"
-        },
         "user_id": {
           "type": "integer",
           "description": "User Id linked to this wallet"

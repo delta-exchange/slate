@@ -4,7 +4,7 @@ Websocket api can be used for the following use cases
 
 - Get real time feed of market data, _pricethis includes L2 orderbook and recent trades.
 - Get price feeds - Mark prices of different contracts, price feed of underlying indexes etc.
-- Get account specific notifications like fills, liquidations and PnL updates.
+- Get account specific notifications like fills, liquidations, [margin changes](https://guides.delta.exchange/delta-exchange-india-user-guide) and PnL updates.
 - Get account specific updates on orders, positions and wallets.
 
 Websocket url for [Delta Exchange](https://www.delta.exchange)
@@ -1265,7 +1265,6 @@ This channel provides updates on wallet balances. Updates are sent for a specifi
     "timestamp": 1719397302569921,           // Unix timestamp in microseconds
     "trading_fee_credit": "0",               // Trading fee credited
     "type": "margins",                       // Margins channel
-    "unvested_amount": "0",                  // Amount locked.
     "user_id": 1                             // User id
 }
 ```
