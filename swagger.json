@@ -1618,9 +1618,6 @@
         "bankruptcy_price" : {
           "type" : "string"
         },
-        "adl_level" : {
-          "type" : "integer"
-        },
         "product" : {
           "$ref" : "#/definitions/Product"
         }

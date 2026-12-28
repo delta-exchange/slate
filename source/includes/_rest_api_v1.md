@@ -2079,7 +2079,6 @@ p JSON.parse(result)
     "margin": "string",
     "liquidation_price": "string",
     "bankruptcy_price": "string",
-    "adl_level": 0,
     "product": {
       "id": 0,
       "symbol": "string",
@@ -2226,7 +2225,6 @@ p JSON.parse(result)
   "margin": "string",
   "liquidation_price": "string",
   "bankruptcy_price": "string",
-  "adl_level": 0,
   "product": {
     "id": 0,
     "symbol": "string",
@@ -4187,7 +4185,6 @@ This operation does not require authentication.
   "margin": "string",
   "liquidation_price": "string",
   "bankruptcy_price": "string",
-  "adl_level": 0,
   "product": {
     "id": 0,
     "symbol": "string",
@@ -4250,7 +4247,6 @@ This operation does not require authentication.
 |margin|string|false|none|none|
 |liquidation_price|string|false|none|none|
 |bankruptcy_price|string|false|none|none|
-|adl_level|integer|false|none|none|
 |product|[Product](#schemaproduct)|false|none|none|
 
 <h2 id="tocSarrayofpositions">ArrayOfPositions</h2>
@@ -4266,7 +4262,6 @@ This operation does not require authentication.
     "margin": "string",
     "liquidation_price": "string",
     "bankruptcy_price": "string",
-    "adl_level": 0,
     "product": {
       "id": 0,
       "symbol": "string",

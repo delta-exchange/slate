@@ -4652,10 +4652,6 @@
           "type": "string",
           "description": "Null until the engine has priced the position."
         },
-        "adl_level": {
-          "type": "integer",
-          "description": "ADL ranking of the position. Null until the ranking has been computed."
-        },
         "product_id": {
           "type": "integer"
         },
@@ -4737,7 +4733,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "UUID string uniquely identifying the fill. Confirmed as a UUID for every fill_type: normal, liquidation, settlement, adl and otc.",
+          "description": "UUID string uniquely identifying the fill. Confirmed as a UUID for every fill_type: normal, liquidation, settlement and otc.",
           "example": "071b551365574d0aad99557931137dbd"
         },
         "size": {
@@ -4841,14 +4837,12 @@
           "type": "string",
           "enum": [
             "normal",
-            "adl",
             "liquidation",
             "settlement",
             "otc"
           ],
           "x-enumDescriptions": {
             "normal": "Regular fill from matching against the orderbook",
-            "adl": "Fill from auto-deleveraging to balance counterparty exposure",
             "liquidation": "Fill resulting from forced liquidation of a position",
             "settlement": "Fill generated at contract settlement or expiry",
             "otc": "Off-exchange (over-the-counter) fill"
@@ -4916,21 +4910,9 @@
     },
     "FillMetaData": {
       "type": "object",
-      "description": "Meta data inside fill. Which fields are present varies by fill_type, confirmed across all 5 values. normal and liquidation carry the full field set below, including ip/mark/spot/source and a fuller new_position. settlement only carries order_price/order_size/order_type/order_unfilled_size, the commission-related fields, and a minimal new_position (size, commission, sometimes margin) - no ip/mark/spot/source or liquidation-fee fields. adl carries the same fields as liquidation but source and ip are null, order_type is adl_order, new_position can be minimal (sometimes only size/realized_pnl/realized_cashflow), and it may carry a cut object. otc is the sparsest: only order_price/order_size/order_type, commission_deto(_in_settling_asset), effective_commission_rate, original_referrer_commission, trading_fee_credits_used, and sometimes cut - no new_position, no ip/mark/spot/source, no liquidation-fee fields.",
+      "description": "Meta data inside fill. Which fields are present varies by fill_type. normal and liquidation carry the full field set below, including ip/mark/spot/source and a fuller new_position. settlement only carries order_price/order_size/order_type/order_unfilled_size, the commission-related fields, and a minimal new_position (size, commission, sometimes margin) - no ip/mark/spot/source or liquidation-fee fields. otc is the sparsest: only order_price/order_size/order_type, effective_commission_rate, original_referrer_commission, and trading_fee_credits_used - no new_position, no ip/mark/spot/source, no liquidation-fee fields.",
       "properties": {
-        "commission_deto": {
-          "type": "string"
-        },
-        "commission_deto_in_settling_asset": {
-          "type": "string"
-        },
         "effective_commission_rate": {
-          "type": "string"
-        },
-        "liquidation_fee_deto": {
-          "type": "string"
-        },
-        "liquidation_fee_deto_in_settling_asset": {
           "type": "string"
         },
         "order_price": {
@@ -4979,23 +4961,11 @@
         },
         "source": {
           "type": "string",
-          "description": "Client/platform the order was placed from, e.g. desktop. System-generated fills (e.g. liquidation) show system. Null for adl fills."
+          "description": "Client/platform the order was placed from, e.g. desktop. System-generated fills (e.g. liquidation) show system."
         },
         "spot": {
           "type": "string",
           "description": "Spot index price at the time of the fill."
-        },
-        "cut": {
-          "type": "object",
-          "description": "Auto-deleveraging queue ranking info. Seen on the maker side of adl fills and on otc fills.",
-          "properties": {
-            "equity": {
-              "type": "number"
-            },
-            "api_trader": {
-              "type": "number"
-            }
-          }
         },
         "trading_fee_credits_used": {
           "type": "string",
@@ -5258,10 +5228,6 @@
         "trading_fee_credit": {
           "type": "string",
           "description": "Credit of trading fee"
-        },
-        "unvested_amount": {
-          "type": "string",
-          "description": "Amount currently unvested"
         },
         "user_id": {
           "type": "integer",
@@ -5900,21 +5866,6 @@
           "example": null,
           "description": "Config object for market maker protection (only for MMP-enabled accounts)"
         },
-        "deto_for_commission": {
-          "type": "boolean",
-          "example": false,
-          "description": "Flag to determine whether to pay commissions in DETO"
-        },
-        "vip_level": {
-          "type": "integer",
-          "example": 0,
-          "description": "VIP level for this account. Customers get better fee discounting for higher VIP levels"
-        },
-        "vip_discount_factor": {
-          "type": "string",
-          "example": "0.00",
-          "description": "Discount factor based on the VIP level"
-        },
         "volume_30d": {
           "type": "string",
           "example": "1060.675333",
@@ -5924,7 +5875,6 @@
           "type": "object",
           "description": "Email preferences for different events",
           "properties": {
-            "adl": { "type": "boolean", "example": true },
             "liquidation": { "type": "boolean", "example": true },
             "margin_topup": { "type": "boolean", "example": false },
             "marketing": { "type": "boolean", "example": true },
@@ -5937,7 +5887,6 @@
           "type": "object",
           "description": "Notification preferences for different events",
           "properties": {
-            "adl": { "type": "boolean", "example": true },
             "liquidation": { "type": "boolean", "example": true },
             "margin_topup": { "type": "boolean", "example": false },
             "marketing": { "type": "boolean", "example": true },
@@ -5990,10 +5939,6 @@
           "type": "object",
           "description": "Email preferences for different events",
           "properties": {
-            "adl": {
-              "type": "boolean",
-              "example": true
-            },
             "liquidation": {
               "type": "boolean",
               "example": true
@@ -6020,10 +5965,6 @@
           "type": "object",
           "description": "Notification preferences for different events",
           "properties": {
-            "adl": {
-              "type": "boolean",
-              "example": false
-            },
             "liquidation": {
               "type": "boolean",
               "example": true
